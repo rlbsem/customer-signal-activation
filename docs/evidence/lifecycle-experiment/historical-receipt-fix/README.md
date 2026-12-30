@@ -15,14 +15,18 @@ The [execution record](execution.json) binds the current source and genuine brow
 
 [Local regression results](verification.json) · [Sanitized JUnit record](tests.xml) · [Initial artifact fingerprints](previous-artifacts.json)
 
-## Browser provenance
+## Current console presentation
 
-[Desktop](experiment-desktop.png) · [Mobile](experiment-mobile.png)
+![Modernized Lifecycle Experiment & Outcomes Console](../../console-redesign/after-experiment-1440.png)
+
+*Current presentation capture of the modernized Experiment & Outcomes workspace ([before/after gallery & provenance](../../console-redesign/README.md)).*
+
+## Historical browser provenance (preserved byte-for-byte)
+
+[Historical desktop](experiment-desktop.png) · [Historical mobile](experiment-mobile.png)
 
 Captured directly from Chromium at 1440×1100 and 390×844 using the updated source and real operator API. A separate fresh browser fixture assigns the study, approves one eligible person, loses the acknowledgment, independently reconciles the receipt and loads the arm-neutral outcome source. Screenshots show the mature pre-correction state for `synthetic-0007`, with one accepted person. The browser then applies the correction and verifies zero linked pipeline. This is distinct from the core acceptance fixture with two effects.
 
 Desktop/mobile checks cover named controls, keyboard access, receipt/source drilldown, horizontal overflow and console errors. Repeated fresh browser runs also passed. These checks are not a full WCAG certification.
-
-![Executed experiment workspace](experiment-desktop.png)
 
 [Architecture and reproduction](../../../lifecycle-experiments.md) · [Metric contract](../../../lifecycle-experiment-contract-v1.json). The source simulator selects every third person independently of assignment or acceptance. No native marketing platform, actual customer communication or observed commercial uplift is claimed. Qualified activation, invoice/cash/revenue attribution and multi-study release are outside this finite source/control contract.

@@ -49,7 +49,13 @@ Use a fresh working directory and output directory for each evidence run. The ve
 
 The five dbt models expose action grain, conversion-revision grain, immutable transitions, journey totals and cohort-day enrollment/transition counts. Attempts are aggregated at action grain. Accepted messages, conversions and financial revenue are never equated. The original orchestration evidence contains no experimentation. The separate [experiment extension](lifecycle-experiments.md) adds four models and enforced holdouts with its own executed evidence; it makes no commercial uplift claim.
 
-[Execution record](evidence/lifecycle/execution.json) · [Executed tests](evidence/lifecycle/tests.xml) · [Desktop](evidence/lifecycle/lifecycle-desktop.png) · [Mobile](evidence/lifecycle/lifecycle-mobile.png).
+## Current console presentation
+
+![Modernized Lifecycle Operations Console](evidence/console-redesign/after-lifecycle-1440.png)
+
+*Current presentation capture of the modernized lifecycle operations console ([before/after gallery & provenance](evidence/console-redesign/README.md)): [Mobile 390px](evidence/console-redesign/after-mobile-lifecycle-390.png) · [Mobile 320px](evidence/console-redesign/after-mobile-lifecycle-320.png).*
+
+Historical acceptance records (preserved byte-for-byte): [Execution record](evidence/lifecycle/execution.json) · [Executed tests](evidence/lifecycle/tests.xml) · [Historical Desktop](evidence/lifecycle/lifecycle-desktop.png) · [Historical Mobile](evidence/lifecycle/lifecycle-mobile.png).
 
 ## Boundaries and development observations
 
