@@ -11,14 +11,18 @@ The [execution record](execution.json) binds the executed source and screenshot 
 - **Nine models and 13 dbt tests:** the five prior lifecycle models plus four experiment models. Corrected incremental and independent full-refresh rowsets agree. Python independently reconciles arm counts, receipt exposure and exact source-linked opportunity values.
 - **Preservation:** all 464 earlier evidence/image hashes match the [baseline inventory](baseline.json) pinned to `a6cc85edbf5cacf372b147747fdc64852a38b480`. Historical execution source hashes remain bound to their original Git revision rather than being rewritten.
 
-## Browser provenance
+## Current console presentation
 
-[Desktop screenshot](experiment-desktop.png) · [Mobile screenshot](experiment-mobile.png)
+![Modernized Lifecycle Experiment & Outcomes Console](../console-redesign/after-experiment-1440.png)
+
+*Current presentation capture of the modernized Experiment & Outcomes workspace ([before/after gallery & provenance](../console-redesign/README.md)).*
+
+## Historical browser provenance (preserved byte-for-byte)
+
+[Historical desktop screenshot](experiment-desktop.png) · [Historical mobile screenshot](experiment-mobile.png)
 
 Captured directly with Chromium at 1440×1100 and 390×844 from the real local application and operator API. The browser uses its own fresh 12-person fixture: assign, approve one eligible treatment action, lose the acknowledgment, reconcile its exact receipt, load the arm-neutral source and inspect person `synthetic-0007`. Screenshots show the mature pre-correction state with one verified accepted person. The browser then applies the correction and verifies the linked pipeline falls to zero. This separate UI fixture is not misrepresented as the core two-effect acceptance run.
 
 The browser checks console errors, horizontal overflow, named controls, keyboard navigation, read-only study inspection and source/receipt drilldown. Repeated fresh browser runs additionally exercised the same interaction sequence. These checks do not constitute a full WCAG certification.
-
-![Executed experiment workspace](experiment-desktop.png)
 
 [Metric and interpretation contract](../../lifecycle-experiment-contract-v1.json) · [Architecture and reproduction](../../lifecycle-experiments.md). The [complete local regression](verification.json) passed **442 tests** (424 preserved baseline + 18 experiment tests), with zero failures, errors or skips. [Sanitized JUnit results](tests.xml). The small synthetic study cannot establish real commercial incrementality. Qualified activation, invoice/cash/revenue attribution and native marketing-platform acceptance are outside this source contract.

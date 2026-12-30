@@ -125,7 +125,9 @@ The local CRM and conversion destinations execute real HTTP requests with persis
 
 ## Inspect a real browser interaction
 
-![Executed browser lead-intent capture](docs/images/browser-proof.png)
+![Modernized Browser Lead-Intent Intake & Consent Diagnostics](docs/evidence/console-redesign/after-intake-1440.png)
+
+*Fresh presentation capture of the modernized browser intake and consent diagnostics workbench ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [original browser-proof screenshot](docs/images/browser-proof.png).*
 
 The browser test drives these controls, then supplies an independently authenticated CRM association, delivers the resulting CRM projection, loads won/fulfillment/invoice/payment events, executes dbt and verifies four eligible cash conversion records in the remote destination. [Validation and failure matrix](docs/validation.md).
 
