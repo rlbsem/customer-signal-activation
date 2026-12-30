@@ -1,22 +1,523 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Customer Signal · Seller Workbench</title>
-<style>
-:root{--ink:#20344a;--muted:#5d7084;--line:#d6dfe8;--teal:#34777e;--soft:#edf4f6;--violet:#52677e}
-*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:var(--ink);font:14px/1.5 'Segoe UI',system-ui,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);padding:9px 14px}button:hover{border-color:var(--teal);background:var(--soft)}button:disabled{opacity:.55;cursor:wait}button.primary{background:var(--teal);border-color:var(--teal);color:white}button.secondary{color:var(--teal);border-color:#8ebabc}button.danger{color:#ac4151}button:focus-visible,a:focus-visible{outline:3px solid #45a3ad;outline-offset:2px}h1,h2,h3,p{margin-top:0}h1{font-size:29px;letter-spacing:-.7px;line-height:1.2;margin-bottom:10px}h2{font-size:18px;letter-spacing:-.25px}h3{font-size:14px}a{color:var(--teal)}.muted{color:var(--muted)}.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:9px}.layout{display:grid;grid-template-columns:248px 1fr;min-height:100vh}.rail{background:#152c3a;color:#d6e4ec;padding:28px 18px;position:sticky;top:0;height:100vh;overflow:auto}.logo{font-size:17px;font-weight:700;color:white;margin-bottom:8px}.logo b{color:#6cd4c5}.rail .sub{font-size:12px;color:#9aafbc}.rail hr{border:0;border-top:1px solid #2d4655;margin:25px 0}.nav{display:block;width:100%;text-align:left;background:transparent;border:0;color:#aabfcd;margin:4px 0}.nav.active{background:#264552;color:white}.account{display:block;border:0;background:transparent;color:#afc3ce;width:100%;text-align:left;margin:7px 0;padding:10px 12px}.account.selected{background:#2b4b58;color:white;border-left:3px solid #6cd4c5}.account small{display:block;color:#94b0bb}.railfoot{font-size:11px;color:#94b0bb;padding-top:30px}.main{min-width:0}.top{padding:17px 34px;border-bottom:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}.crumb{color:var(--muted);font-size:12px}.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;border-radius:20px;padding:5px 10px;background:var(--soft);color:var(--teal);font-weight:600}.badge.hold{background:#fff0e4;color:#a15e20}.badge.fail{background:#ffe9ec;color:#a33447}.content{padding:30px 34px;max-width:1500px;margin:auto}.intro{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:24px}.intro p{max-width:750px;color:var(--muted);margin:0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:25px}.metric{background:white;border:1px solid var(--line);border-radius:10px;padding:16px 18px}.metric .value{font-size:25px;font-weight:700;letter-spacing:-.5px}.metric .label{font-size:12px;color:var(--muted)}.metric small{font-size:11px;color:var(--muted)}.columns{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(390px,1.35fr);gap:22px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:11px;margin-bottom:20px;overflow:hidden}.cardhead{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px}.cardhead h2,.cardhead h3{margin:0}.cardbody{padding:20px 21px}.policy{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;font-size:12px}.policy strong{display:block;font-size:14px}.source{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;background:#fbfcfd}.source.highlight{border-color:var(--teal);box-shadow:0 0 0 2px #b9e1d9}.source p{font-size:13px;margin:9px 0 0;white-space:pre-wrap}.source small{font-size:11px;color:var(--muted)}.split{display:flex;justify-content:space-between;gap:12px;align-items:center}.quote{border-left:3px solid #77b5ac;padding:8px 12px;margin:12px 0;background:#f4f9f8;font-size:13px}.quote button{padding:2px 6px;font-size:10px;margin-left:5px}.draft{width:100%;border:1px solid #cbdbe1;border-radius:8px;padding:14px;min-height:158px;resize:vertical;line-height:1.6;color:var(--ink);background:#fbfcfd}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.note{padding:12px 14px;background:#f1eef8;border-radius:7px;font-size:12px;color:#5c5280;margin-bottom:17px}.notice{padding:11px 14px;border-radius:7px;background:var(--soft);font-size:12px;color:var(--teal);margin-top:14px}.error{background:#fff0f0;color:#a33447}.empty{padding:35px 20px;text-align:center;color:var(--muted)}.empty .symbol{width:50px;height:50px;margin:0 auto 14px;border-radius:12px;background:var(--soft);display:grid;place-items:center;color:var(--teal);font-size:25px}.meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:12px}.receipt{background:#eef8f4;border:1px solid #b9d9cb;padding:14px;border-radius:7px;font-size:12px;overflow-wrap:anywhere}.receipt code{font-size:10px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-size:11px;font-weight:600}.block{overflow-wrap:anywhere;font-size:11px;background:#f3f6f8;padding:14px;border-radius:7px;white-space:pre-wrap;max-height:300px;overflow:auto}.login{position:fixed;inset:0;background:#142b3ad9;display:grid;place-items:center;z-index:10}.loginbox{background:white;width:420px;max-width:90vw;padding:34px;border-radius:13px;box-shadow:0 25px 70px #071e3070}.login input{width:100%;padding:12px;border:1px solid #cbdbe1;border-radius:7px;margin:10px 0 18px}.loading{animation:pulse 1.5s infinite}@keyframes pulse{50%{opacity:.45}}.hidden{display:none!important}.foot{color:var(--muted);font-size:11px;margin:24px 0}details{margin-top:12px}summary{cursor:pointer;color:var(--teal);font-size:12px}ul{padding-left:20px}li{margin:6px 0}@media(max-width:1000px){.layout{grid-template-columns:210px 1fr}.columns{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.content{padding:24px}}@media(max-width:650px){.layout{display:block}.rail{position:static;height:auto;padding:20px}.rail hr,.railfoot,#accounts{display:none}.nav{display:inline-block;width:auto}.top{padding:14px}.content{padding:18px}.intro{display:block}.intro button{margin-top:15px}.metrics{gap:8px}.metric{padding:12px}.columns{display:block}.loginbox{padding:24px}}
-/* Shared slate/navy surfaces keep the capture page and operator workspace cohesive. */
-body{background:#f0f3f7}.rail{background:#12243a;color:#dae4ef}.logo b{color:#9acbce}.rail .sub,.railfoot{color:#a5b8ca}.rail hr{border-color:#2c4259}.nav{color:#b4c6d7}.nav.active{background:#263e55;box-shadow:inset 3px 0 #8bc2c7}.account{color:#bccddd;border-radius:6px}.account.selected{background:#2b455c;border-left-color:#8bc2c7}.account small{color:#abc2d2}.top{background:#fafbfd;padding:16px 30px}.content{padding:25px 30px}.intro{margin-bottom:19px}.metrics{margin-bottom:20px;gap:12px}.metric{padding:13px 17px;box-shadow:0 2px 7px #13263d03}.metric .value{color:#18334d;font-variant-numeric:tabular-nums}.columns{grid-template-columns:minmax(280px,.9fr) minmax(390px,1.4fr);gap:20px}.card{box-shadow:0 3px 12px #13263d04}.cardhead{padding:15px 19px;background:#fafbfd}.cardbody{padding:17px 19px}.source{background:#f8fafc;padding:12px;margin-bottom:10px}.source.highlight{border-color:#34777e;box-shadow:0 0 0 2px #d0e4e7}.source p{line-height:1.55}.quote{border-left-color:#6fa4ad;background:#f1f6f8;margin:9px 0;padding:8px 11px}.note{background:#edf1f6;color:#485f77;border:1px solid #dce4ed;padding:10px 12px;margin-bottom:14px}.receipt{background:#edf5f5;border-color:#c5dcdf;color:#234f5b}.draft{background:#fbfcfe;border-color:#c8d5e1;min-height:146px}.draft:disabled{color:var(--ink);opacity:1}.notice{background:#e8f1f4;color:#315f70}button.primary{background:#19364f;border-color:#19364f}button.primary:hover{background:#244b65}button:disabled{cursor:default;opacity:.6}.badge{border:1px solid #d5e4e8}.badge.hold{border-color:#ecdcc8}.badge.fail{border-color:#f0ccd3}.policy{gap:12px}#proposal h3{margin-top:13px;margin-bottom:7px}#proposal>p{line-height:1.55;margin-bottom:14px}#proposal ul{font-size:13px;margin-top:5px;margin-bottom:11px}#proposal li{margin:5px 0}.foot{border-top:1px solid var(--line);padding-top:16px}.login{background:#12243ae8}.loginbox{border:1px solid var(--line)}
-@media(max-width:1000px){.columns{grid-template-columns:1fr}.content{padding:24px}}@media(max-width:650px){.content{padding:18px}.top{padding:14px}.rail{padding:20px}.columns{display:block}}
-</style></head><body>
-<div class="layout"><aside class="rail"><div class="logo">Customer <b>Signal</b></div><div class="sub">Commercial systems · Applied AI</div><hr>
-<button class="nav active" data-tab="workspace">◈ &nbsp; Seller workspace</button><button class="nav" data-tab="evaluation">▤ &nbsp; Evaluation evidence</button><button class="nav" data-tab="activity">↗ &nbsp; Execution history</button><hr><div class="sub">ACCOUNTS TO REVIEW</div><div id="accounts"></div><div class="railfoot">Synthetic businesses and source evidence.<br>Real inference. Real local HTTP effects.<br><br>Scenario date · 31 March 2026</div></aside>
-<main class="main"><div class="top"><span class="crumb">Customer Signal & Activation / Seller Workbench</span><span class="badge" id="model-badge">Checking runtime</span></div>
-<div class="content"><div class="intro"><div><div class="eyebrow">From buying signal to seller action</div><h1>A useful next conversation.</h1><p>Understand the account, check the evidence and prepare a relevant response. Every commercial action stays under seller review.</p></div><button id="refresh">Refresh evidence</button></div>
-<div class="metrics" id="metrics"></div><div id="message" role="status" aria-live="polite"></div>
-<section id="workspace"><div class="columns"><div><div class="card"><div class="cardhead"><h2 id="account-title">Account evidence</h2><span class="badge" id="stage"></span></div><div class="cardbody"><div class="policy" id="policy"></div><div id="sources" style="margin-top:20px"></div><details><summary>Admission and freshness</summary><div id="excluded" class="block"></div></details></div></div></div>
-<div><div class="card"><div class="cardhead"><div><h2>Seller brief & response</h2><span class="muted" style="font-size:12px">Grounded proposal · approval required</span></div><button class="primary" id="generate">Generate live brief</button></div><div class="cardbody" id="proposal"><div class="empty"><div class="symbol">✧</div><h2>Start with the customer's evidence</h2><p>Generate a brief from the inquiry, verified account state and approved product information.</p></div></div></div><div class="card"><div class="cardhead"><h3>Commercial boundary</h3><span class="badge">Verified authority</span></div><div id="commercial-boundary" class="cardbody muted" style="font-size:12px">Identity, consent, ownership and financial facts come from authoritative sources. A generated response is a draft; an approved action creates a task in the synthetic CRM destination. Collected cash remains independently reconciled in the existing dbt workflow.</div></div></div></div></section>
-<section id="evaluation" class="hidden"></section><section id="activity" class="hidden"></section>
-<p class="foot">On-demand local application · No external outreach · Saved outputs are labelled separately from fresh inference.</p></div></main></div>
-<div class="login" id="login"><form class="loginbox" id="login-form"><div class="eyebrow">Local operator access</div><h1>Open your seller workspace.</h1><p class="muted">Enter the login token printed by the application launcher. Model and destination credentials stay on the server.</p><label for="token">Operator token</label><input id="token" type="password" autocomplete="off" required><button class="primary" type="submit">Open workbench</button><div id="login-error" role="alert"></div></form></div>
-<style>@media(max-width:650px){#accounts{display:flex;overflow-x:auto;gap:8px}.account{min-width:185px;margin:0}.rail .sub{font-size:11px}}</style>
-<script src="/seller.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Customer Signal &middot; Commercial Signal Prioritization Workbench</title>
+  <style>
+    :root {
+      --masthead: #162226;
+      --masthead-sub: #1f2e34;
+      --masthead-line: #30454d;
+      --ground: #f4f5f4;
+      --surface: #ffffff;
+      --surface-tint: #f8f9f8;
+      --ink: #182326;
+      --ink-secondary: #3b4c50;
+      --muted: #536468;
+      --rule: #cdd6d5;
+      --rule-soft: #e3e8e7;
+      --accent: #195e63;
+      --accent-hover: #12484c;
+      --accent-bg: #eaf3f3;
+      --accent-border: #a5c9cb;
+      --ok: #155c47;
+      --ok-bg: #ebf6f2;
+      --ok-border: #a2cebe;
+      --warn: #884d0a;
+      --warn-bg: #fdf6ea;
+      --warn-border: #d9b06e;
+      --bad: #8e2430;
+      --bad-bg: #fcf0f1;
+      --bad-border: #dda4aa;
+      --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    button, input, textarea, select { font-family: var(--font-sans); font-size: 14px; }
+    button {
+      cursor: pointer;
+      border: 1px solid #9cb0b2;
+      border-radius: 2px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    button:hover { border-color: var(--accent); background: var(--accent-bg); }
+    button:disabled { opacity: 0.55; cursor: default; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    button.secondary { color: var(--accent); border-color: var(--accent-border); }
+    button.danger { color: var(--bad); border-color: var(--bad-border); background: var(--bad-bg); }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid #c27816;
+      outline-offset: 2px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: 22px; line-height: 1.25; font-weight: 650; letter-spacing: -0.015em; margin-bottom: 5px; }
+    h2 { font-size: 16px; line-height: 1.3; font-weight: 650; margin-bottom: 4px; }
+    h3 { font-size: 14px; font-weight: 650; margin: 12px 0 6px; }
+    a { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .hidden { display: none !important; }
+
+    /* Light-Chrome Commercial Workspace Masthead */
+    .masthead {
+      background: var(--surface);
+      color: var(--ink);
+      border-top: 3px solid var(--accent);
+      border-bottom: 1px solid var(--rule);
+    }
+    .masthead-top {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 10px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+    .brand-row { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .logo b { color: var(--accent); font-weight: 700; }
+    .tab-strip { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav {
+      background: transparent;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      color: var(--ink-secondary);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav:hover { background: var(--surface-tint); color: var(--ink); border-color: transparent; }
+    .nav.active { background: var(--accent-bg); color: var(--accent); font-weight: 700; border-bottom-color: var(--accent); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .masthead .badge {
+      background: var(--surface-tint);
+      border-color: var(--rule);
+      color: var(--ink-secondary);
+    }
+    .badge.hold { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+    .badge.fail { background: var(--bad-bg); color: var(--bad); border-color: var(--bad-border); }
+
+    /* Light Mineral-Ash Account Selector Strip */
+    .account-bar {
+      background: #edf1f0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .account-bar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 8px 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .account-bar-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    #accounts {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+    .account {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      padding: 6px 11px;
+      font-size: 12px;
+      line-height: 1.25;
+      text-align: left;
+    }
+    .account:hover { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); }
+    .account.selected { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .account small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .account.selected small { color: #e2f5f6; }
+
+    /* Content */
+    .content {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 16px 28px 28px;
+    }
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .intro p { max-width: 78ch; color: var(--ink-secondary); margin: 0; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--accent);
+      margin-bottom: 14px;
+    }
+    .metric { padding: 11px 15px; border-right: 1px solid var(--rule-soft); }
+    .metric:last-child { border-right: 0; }
+    .metric .label { font-size: 12px; color: var(--ink-secondary); }
+    .metric .value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .metric small { font-size: 12px; color: var(--muted); }
+
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.9fr) minmax(390px, 1.4fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      margin-bottom: 14px;
+    }
+    .cardhead {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--rule-soft);
+      background: var(--surface-tint);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cardhead h2, .cardhead h3 { margin: 0; }
+    .cardbody { padding: 14px 16px; }
+    .policy {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-tint);
+      border: 1px solid var(--rule-soft);
+      font-size: 12px;
+    }
+    .policy strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .source {
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent);
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      background: var(--surface-tint);
+    }
+    .source.highlight { border-color: var(--accent); background: var(--accent-bg); }
+    .source p { font-size: 13px; margin: 6px 0 0; white-space: pre-wrap; color: var(--ink-secondary); }
+    .source small { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .source label { display: block; margin-top: 6px; font-size: 13px; }
+    .quote {
+      border-left: 3px solid var(--accent);
+      padding: 7px 11px;
+      margin: 7px 0;
+      background: var(--surface-tint);
+      font-size: 13px;
+    }
+    .quote button { padding: 2px 7px; font-family: var(--font-mono); font-size: 11px; margin-left: 6px; }
+    .draft {
+      width: 100%;
+      border: 1px solid #9db0b2;
+      border-radius: 2px;
+      padding: 10px 12px;
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    .draft:disabled { background: var(--surface-tint); color: var(--ink); opacity: 1; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .note {
+      padding: 8px 11px;
+      background: var(--surface-tint);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--masthead);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+    .notice {
+      padding: 9px 12px;
+      background: var(--accent-bg);
+      border: 1px solid var(--accent-border);
+      border-left: 3px solid var(--accent);
+      font-size: 13px;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+    .error { background: var(--bad-bg); border-color: var(--bad-border); border-left-color: var(--bad); color: var(--bad); }
+    .receipt {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      border-left: 4px solid var(--ok);
+      padding: 10px 13px;
+      font-size: 12px;
+      color: var(--ok);
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+    .receipt code { display: block; font-family: var(--font-mono); font-size: 11px; margin-top: 3px; }
+    .meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 10px; }
+    .empty { padding: 28px 18px; text-align: center; color: var(--muted); }
+    .empty .symbol { font-size: 20px; color: var(--accent); margin-bottom: 8px; }
+    .table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .table th, .table td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--rule-soft); }
+    .table th { color: var(--ink-secondary); background: var(--surface-tint); font-size: 12px; font-weight: 600; border-bottom: 1px solid var(--rule); }
+    .block {
+      overflow-wrap: anywhere;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #141e21;
+      color: #dfecee;
+      padding: 12px;
+      white-space: pre-wrap;
+      margin: 8px 0 0;
+    }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 600; }
+    ul { padding-left: 20px; margin: 4px 0 10px; }
+    li { margin: 4px 0; font-size: 13px; }
+    .site-footer {
+      margin-top: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--rule);
+    }
+    .footer-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .login {
+      position: fixed;
+      inset: 0;
+      background: var(--masthead);
+      display: grid;
+      place-items: center;
+      z-index: 20;
+    }
+    .loginbox {
+      background: var(--surface);
+      width: 420px;
+      max-width: 92vw;
+      padding: 28px;
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--accent);
+    }
+    .loginbox label { display: block; font-size: 13px; font-weight: 600; margin-top: 10px; }
+    .loginbox input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #9cb0b2;
+      border-radius: 2px;
+      margin: 6px 0 14px;
+    }
+    .loginbox button { width: 100%; }
+    #login-error { color: var(--bad); font-size: 13px; font-weight: 600; margin-top: 8px; }
+    .loading { opacity: 0.7; }
+    @media (max-width: 1020px) {
+      .columns { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric { border-bottom: 1px solid var(--rule-soft); }
+    }
+    @media (max-width: 650px) {
+      .masthead-top, .account-bar-inner, .content, .footer-inner { padding-left: 14px; padding-right: 14px; }
+      .intro { flex-direction: column; align-items: flex-start; }
+      .metrics { grid-template-columns: 1fr; }
+      .metric { border-right: 0; }
+      #accounts { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+      .account { flex: 0 0 auto; min-width: 175px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="brand-row">
+        <div class="logo">Customer <b>Signal</b></div>
+        <nav class="tab-strip" aria-label="Workbench sections">
+          <button type="button" class="nav active" data-tab="workspace">Seller workspace</button>
+          <button type="button" class="nav" data-tab="evaluation">Evaluation evidence</button>
+          <button type="button" class="nav" data-tab="activity">Execution history</button>
+        </nav>
+      </div>
+      <span class="badge" id="model-badge">Checking runtime</span>
+    </div>
+    <div class="account-bar">
+      <div class="account-bar-inner">
+        <span class="account-bar-label">Accounts to review</span>
+        <div id="accounts"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">Commercial Signal Prioritization &middot; Seller Authority</div>
+        <h1>Account evidence review and governed seller response</h1>
+        <p>Inspect authoritative source facts, review grounded model proposals, and authorize exact CRM tasks under operator control.</p>
+      </div>
+      <button type="button" id="refresh">Refresh evidence</button>
+    </div>
+
+    <div class="metrics" id="metrics"></div>
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <section id="workspace">
+      <div class="columns">
+        <div>
+          <div class="card">
+            <div class="cardhead">
+              <h2 id="account-title">Account evidence</h2>
+              <span class="badge" id="stage"></span>
+            </div>
+            <div class="cardbody">
+              <div class="policy" id="policy"></div>
+              <div id="sources"></div>
+              <details>
+                <summary>Admission and freshness</summary>
+                <div id="excluded" class="block" tabindex="0"></div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="cardhead">
+              <div>
+                <h2>Seller brief &amp; response</h2>
+                <span class="muted">Grounded proposal &middot; approval required</span>
+              </div>
+              <button type="button" class="primary" id="generate">Generate live brief</button>
+            </div>
+            <div class="cardbody" id="proposal">
+              <div class="empty">
+                <div class="symbol" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 22 12 12 22 2 12"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></div>
+                <h2>Start with the customer's evidence</h2>
+                <p>Generate a brief from the inquiry, verified account state, and approved product information.</p>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="cardhead">
+              <h3>Commercial boundary</h3>
+              <span class="badge">Verified authority</span>
+            </div>
+            <div id="commercial-boundary" class="cardbody muted">Identity, consent, ownership, and financial facts come from authoritative sources. A generated response is a draft; an approved action creates a task in the synthetic CRM destination. Collected cash remains independently reconciled in the existing dbt workflow.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="evaluation" class="hidden"></section>
+    <section id="activity" class="hidden"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="railfoot">Synthetic businesses and source evidence &middot; Scenario date: 31 March 2026</span>
+      <span>On-demand local application &middot; No external outreach &middot; Saved outputs labelled separately from fresh inference</span>
+    </div>
+  </footer>
+
+  <div class="login" id="login">
+    <form class="loginbox" id="login-form">
+      <div class="eyebrow">Local operator access</div>
+      <h1>Open seller workbench</h1>
+      <p class="muted">Enter the login token printed by the application launcher. Model and destination credentials stay on the server.</p>
+      <label for="token">Operator token</label>
+      <input id="token" type="password" autocomplete="off" required>
+      <button class="primary" type="submit">Open workbench</button>
+      <div id="login-error" role="alert"></div>
+    </form>
+  </div>
+  <script src="/seller.js"></script>
+</body>
+</html>

@@ -1,13 +1,330 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cedar Systems · Enterprise workflow solutions</title>
-<style>
-:root{--navy:#13263d;--ink:#20344a;--muted:#5d7084;--teal:#34777e;--line:#d6dfe8;--surface:#f0f3f7}
-*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.6 'Segoe UI',system-ui,sans-serif}main{max-width:1180px;margin:36px auto;padding:0 30px}h1,h2,p{margin-top:0}button,input{font:inherit}button{border:1px solid var(--navy);background:var(--navy);color:white;border-radius:7px;padding:11px 17px;font-weight:600;font-size:14px;cursor:pointer}button:hover{background:#244361}button.secondary{background:#fff;border-color:#becbd7;color:var(--ink)}button.secondary:hover{background:#edf3f5;border-color:var(--teal)}button:focus-visible,input:focus-visible{outline:3px solid #69aeb5;outline-offset:3px}.brandbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.mark{width:37px;height:37px;background:var(--navy);border-radius:9px;display:grid;place-items:center;color:#a5d5d7;font-size:22px;font-weight:600}.brand small{display:block;font-size:12px;line-height:1.4;letter-spacing:.09em;text-transform:uppercase;font-weight:650;color:var(--navy)}.brand .sub{font-size:12px;color:var(--muted);margin-top:3px}.environment{font-size:11px;font-weight:650;color:#39576a;border:1px solid #ccd8e1;border-radius:6px;padding:6px 10px;white-space:nowrap;background:#f8fafb}.hero{background:linear-gradient(115deg,#12243a,#203c52);color:#f5f8fc;border:1px solid #263f56;border-radius:14px;padding:32px 34px;margin-bottom:24px}.eyebrow{font-size:10px;letter-spacing:.16em;font-weight:700;text-transform:uppercase;color:var(--teal);margin-bottom:10px}.hero .eyebrow{color:#9acbce}.hero h1{font-size:40px;line-height:1.15;font-weight:650;letter-spacing:-1.1px;max-width:750px;margin-bottom:16px}.hero p{font-size:15px;color:#c2d1df;max-width:790px;margin-bottom:22px}.principles{display:flex;gap:10px;flex-wrap:wrap}.principles span{font-size:11px;color:#d3e1ec;border:1px solid #476175;background:#ffffff06;border-radius:5px;padding:5px 10px}.workspace{display:grid;grid-template-columns:.95fr 1.15fr;gap:22px;align-items:stretch}section{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;box-shadow:0 5px 18px #14273d04}.sectionhead{display:flex;align-items:flex-start;gap:13px;padding:22px 24px 18px;border-bottom:1px solid var(--line);background:#fafbfd}.step{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:#e9eff5;color:#3b5a73;font-size:11px;font-weight:700}.sectionhead .eyebrow{margin:0 0 5px;font-size:9px}.sectionhead h2{font-size:20px;line-height:1.3;font-weight:650;letter-spacing:-.35px;margin:0}.sectionbody{padding:22px 24px}.sectionbody p{font-size:14px;color:var(--muted)}.preference{display:flex;align-items:flex-start;gap:11px;border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:14px;font-size:13px;margin:0 0 18px}.preference input{accent-color:var(--teal);width:16px;height:16px;margin:4px 0 0;flex:none}.preference small{display:block;font-size:11px;color:var(--muted);margin-top:3px}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.actions form{margin:0}.control-note{font-size:11px!important;margin:18px 0 0;padding-top:15px;border-top:1px solid #e7edf2}.receipt{margin-top:20px;background:#edf4f6;border:1px solid #d2e2e7;border-radius:8px;padding:13px 14px}.receipt .eyebrow{font-size:9px;margin-bottom:6px}#receipt{font-size:11px;line-height:1.6;overflow-wrap:anywhere;color:#3b5c6d;margin:0;min-height:36px}footer{display:flex;gap:13px;align-items:flex-start;margin:22px 0 28px;padding:15px 0;border-top:1px solid #cfd9e3;color:var(--muted);font-size:11px;line-height:1.7}footer strong{color:#415d72;font-size:10px;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}footer p{margin:0}
-@media(max-width:760px){main{margin:20px auto;padding:0 18px}.brandbar{align-items:flex-start;gap:10px}.brand small{font-size:10px}.environment{font-size:9px;padding:5px 7px}.brand .sub{font-size:10px}.hero{padding:26px 23px}.hero h1{font-size:33px}.workspace{grid-template-columns:1fr}.sectionhead,.sectionbody{padding:20px}footer{display:block}footer strong{display:block;margin-bottom:6px}}
-</style></head><body><main>
-<header class="brandbar"><div class="brand"><span class="mark" aria-hidden="true">◈</span><div><small id="brand-label">Cedar Systems / enterprise workflow solutions</small><div class="sub">Customer signal capture / Browser interaction</div></div></div><span class="environment">Local synthetic demo</span></header>
-<div class="hero"><div class="eyebrow">Consent-aware signal collection</div><h1>Connect your teams.<br>Move business forward.</h1><p>Connect people, processes and business systems across your organization. Explore solutions for coordinated operations across teams and business units.</p><div class="principles"><span>Brand-scoped context</span><span>Permission first</span><span>No personal details</span></div></div>
-<div class="workspace"><section><div class="sectionhead"><span class="step" aria-hidden="true">01</span><div><div class="eyebrow">Measurement controls</div><h2>Choose your measurement preferences</h2></div></div><div class="sectionbody"><label class="preference"><input type="checkbox" id="ads"><span>Allow advertising click identifiers<small>Optional. Collected only with analytics permission.</small></span></label><div class="actions"><button id="consent">Allow analytics</button><button class="secondary" id="revoke">Stop tracking</button></div><p class="control-note">You control collection. Stopping tracking clears stored identifiers for this brand and tab.</p></div></section>
-<section><div class="sectionhead"><span class="step" aria-hidden="true">02</span><div><div class="eyebrow">Business inquiry</div><h2>Find the right solution for your business</h2></div></div><div class="sectionbody"><p>Explore pricing and start a sales conversation about your organization's needs. This synthetic demonstration records interest without collecting personal details.</p><div class="actions"><button class="secondary" id="pricing">Explore pricing</button><form id="sales-contact"><button type="submit">Talk to sales</button></form></div><div class="receipt"><div class="eyebrow">Collection receipt</div><p id="receipt" role="status">No events collected. Analytics starts only after consent.</p></div></div></section></div>
-<footer><strong>Demonstration boundary</strong><p>Local synthetic demonstration · No email, phone number or name enters the data layer · No Google or CRM account is called</p></footer></main><script type="module" src="/instrumentation.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cedar Systems &middot; Enterprise workflow solutions</title>
+  <style>
+    :root {
+      --masthead: #162226;
+      --masthead-line: #2a3d42;
+      --ground: #f4f5f4;
+      --surface: #ffffff;
+      --surface-tint: #f8f9f8;
+      --ink: #182326;
+      --ink-secondary: #3b4c50;
+      --muted: #536468;
+      --rule: #cdd6d5;
+      --rule-soft: #e3e8e7;
+      --accent: #195e63;
+      --accent-hover: #12484c;
+      --accent-bg: #eaf3f3;
+      --accent-border: #a5c9cb;
+      --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--ground);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .masthead {
+      background: var(--surface);
+      color: var(--ink);
+      border-top: 3px solid var(--accent);
+      border-bottom: 1px solid var(--rule);
+    }
+    .masthead-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand small {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .brand .sub { font-size: 12px; color: var(--muted); }
+    .environment {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      border: 1px solid var(--rule);
+      background: var(--surface-tint);
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+    main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 28px 36px;
+    }
+    .page-head {
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+    .page-head p { margin: 0; color: var(--ink-secondary); max-width: 68ch; }
+    .principles { display: flex; gap: 8px; flex-wrap: wrap; }
+    .principles span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      padding: 4px 9px;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+    }
+    .sectionhead {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--rule-soft);
+      background: var(--surface-tint);
+    }
+    .step {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 28px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sectionhead .eyebrow { margin: 0 0 3px; font-size: 11px; }
+    .sectionhead h2 { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 650; }
+    .sectionbody { padding: 18px; flex: 1; }
+    .sectionbody p { margin: 0 0 14px; color: var(--ink-secondary); }
+    .preference {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--rule);
+      background: var(--surface-tint);
+      padding: 12px 14px;
+      font-size: 14px;
+      margin: 0 0 16px;
+      cursor: pointer;
+    }
+    .preference input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      margin: 3px 0 0;
+      flex: none;
+    }
+    .preference small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    button, input { font-family: var(--font-sans); font-size: 14px; }
+    button {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 2px;
+      padding: 9px 15px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    button.secondary {
+      background: var(--surface);
+      border-color: #9cb0b2;
+      color: var(--ink);
+    }
+    button.secondary:hover { background: var(--accent-bg); border-color: var(--accent); }
+    button:focus-visible, input:focus-visible { outline: 3px solid #c27816; outline-offset: 2px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .actions form { margin: 0; }
+    .control-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 16px 0 0 !important;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule-soft);
+    }
+    .receipt {
+      margin-top: 16px;
+      background: #141e21;
+      border: 1px solid #2c3f45;
+      padding: 13px 15px;
+    }
+    .receipt .eyebrow { color: #8ecbd0; font-size: 11px; margin-bottom: 5px; }
+    #receipt {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      color: #dfecee;
+      margin: 0;
+      min-height: 36px;
+    }
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--rule);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 28px;
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-inner strong {
+      font-family: var(--font-mono);
+      color: var(--ink);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .footer-inner p { margin: 0; }
+    @media (max-width: 780px) {
+      .masthead-inner, main, .footer-inner { padding-left: 16px; padding-right: 16px; }
+      .workspace { grid-template-columns: 1fr; }
+      .actions button { flex: 1 1 130px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <div>
+          <small id="brand-label">Cedar Systems / enterprise workflow solutions</small>
+          <div class="sub">Customer signal capture &middot; Browser consent &amp; collection bench</div>
+        </div>
+      </div>
+      <span class="environment">Local synthetic demo</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Consent-aware signal collection</div>
+        <h1>Brand-scoped signal capture and permission gate</h1>
+        <p>Inspect permission-first browser instrumentation. No event or identifier is queued before explicit analytics consent, and stopping tracking clears tab storage immediately.</p>
+      </div>
+      <div class="principles">
+        <span>Brand-scoped context</span>
+        <span>Permission first</span>
+        <span>No personal details</span>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section>
+        <div class="sectionhead">
+          <span class="step" aria-hidden="true">01</span>
+          <div>
+            <div class="eyebrow">Measurement controls</div>
+            <h2>Choose your measurement preferences</h2>
+          </div>
+        </div>
+        <div class="sectionbody">
+          <label class="preference">
+            <input type="checkbox" id="ads">
+            <span>
+              Allow advertising click identifiers
+              <small>Optional. Collected only when analytics permission is granted.</small>
+            </span>
+          </label>
+          <div class="actions">
+            <button type="button" id="consent">Allow analytics</button>
+            <button type="button" class="secondary" id="revoke">Stop tracking</button>
+          </div>
+          <p class="control-note">You control collection. Stopping tracking clears stored identifiers for this brand and tab.</p>
+        </div>
+      </section>
+
+      <section>
+        <div class="sectionhead">
+          <span class="step" aria-hidden="true">02</span>
+          <div>
+            <div class="eyebrow">Business inquiry</div>
+            <h2>Synthetic commercial interest actions</h2>
+          </div>
+        </div>
+        <div class="sectionbody">
+          <p>Trigger pricing exploration or a sales inquiry event to inspect versioned local admission receipts without collecting personal details.</p>
+          <div class="actions">
+            <button type="button" class="secondary" id="pricing">Explore pricing</button>
+            <form id="sales-contact"><button type="submit">Talk to sales</button></form>
+          </div>
+          <div class="receipt">
+            <div class="eyebrow">Collection receipt</div>
+            <p id="receipt" role="status">No events collected. Analytics starts only after consent.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>Demonstration boundary</strong>
+      <p>Local synthetic demonstration &middot; No email, phone number, or name enters the data layer &middot; No Google or CRM account is called</p>
+    </div>
+  </footer>
+  <script type="module" src="/instrumentation.js"></script>
+</body>
+</html>

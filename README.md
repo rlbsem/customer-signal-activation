@@ -10,9 +10,9 @@ The browser, API, durable workflow, separate HTTP destination and dbt models all
 
 The **seller workbench** uses account inquiries and call evidence to produce an LLM brief, response draft and reviewable CRM task. Source citations, ownership, permission and delivery receipts remain inspectable. Businesses and source documents are synthetic; model inference and local HTTP effects execute. The public code illustrates identity, enrichment, controlled CRM state and revenue lineage without exposing client data.
 
-![Updated seller workbench with recorded inference and a reviewed response](docs/images/seller-brief.jpg)
+![Modernized Commercial Signal Prioritization Seller Workbench](docs/evidence/console-redesign/after-seller-1440.png)
 
-Captured from the local UI using a preserved Qwen3-14B output and reviewer edit. The screenshot records the approved action and receipt; it does not represent a fresh inference run. [Capture provenance](docs/images/ui-refresh.json).
+*Fresh presentation capture of the modernized light-chrome seller workbench using preserved Qwen3-14B output and reviewer edit ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [original seller-brief screenshot](docs/images/seller-brief.jpg) ([historical provenance](docs/images/ui-refresh.json)).*
 
 [Run the workbench](docs/seller-workbench.md) · [Inspect the model comparison](docs/evidence/seller/report.md) · [Read the preserved first evaluation](docs/evidence/seller/first-pass-report.md)
 
@@ -32,7 +32,9 @@ The [Experiment & Outcomes workspace](docs/lifecycle-experiments.md) adds immuta
 
 [Verified lifecycle execution and results](docs/lifecycle-execution-evidence.md) · [Metric contract](docs/lifecycle-experiment-contract-v1.json)
 
-![Executed synthetic lifecycle experiment with enforced holdout and source-linked outcomes](docs/evidence/lifecycle-experiment/historical-receipt-fix/experiment-desktop.png)
+![Modernized Lifecycle Experiment & Outcomes Console with enforced holdout](docs/evidence/console-redesign/after-experiment-1440.png)
+
+*Fresh presentation capture of the modernized Experiment & Outcomes console ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical acceptance capture preserved byte-for-byte: [historical-receipt-fix experiment screenshot](docs/evidence/lifecycle-experiment/historical-receipt-fix/experiment-desktop.png).*
 
 ## From account evidence to an owned action
 

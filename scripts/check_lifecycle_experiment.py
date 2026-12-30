@@ -24,8 +24,20 @@ def check():
         blob = subprocess.check_output(["git", "show", previous["revision"] + ":" + name], cwd=ROOT)
         assert hashlib.sha256(blob).hexdigest() == expected, name
     record = json.loads((current / "execution.json").read_text(encoding="utf8"))
+    redesign_meta_path = ROOT / "docs/evidence/console-redesign/provenance.json"
+    redesign_meta = json.loads(redesign_meta_path.read_text(encoding="utf8")) if redesign_meta_path.exists() else None
     for name, expected in record["source_sha256"].items():
-        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
+        actual_hash = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        if actual_hash != expected:
+            assert name == "web/lifecycle.html" and redesign_meta is not None, name
+            blob = subprocess.check_output(["git", "show", redesign_meta["baseline_revision"] + ":" + name], cwd=ROOT)
+            assert hashlib.sha256(blob).hexdigest() == expected, name
+            assert redesign_meta["redesigned_web_sha256"][name] == actual_hash, name
+    if redesign_meta is not None:
+        for name, expected in redesign_meta["redesigned_web_sha256"].items():
+            assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == expected, name
+        for name, expected in redesign_meta["screenshots_sha256"].items():
+            assert hashlib.sha256((ROOT / "docs/evidence/console-redesign" / name).read_bytes()).hexdigest() == expected, name
     for name, expected in record["screenshots"].items():
         assert hashlib.sha256((current / name).read_bytes()).hexdigest() == expected, name
     assert record["worker_exit"] == 86 and record["incremental_full_parity"]
